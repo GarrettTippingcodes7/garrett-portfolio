@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics (only on the live site, so local previews aren't counted) -->
+  <script>
+    if (location.hostname === 'garretttipping.netlify.app') {
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-KC774EK2PW';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-KC774EK2PW');
+    }
+  </script>
   <title>Thanks · Garrett Tipping</title>
   <meta name="description" content="Thanks for your message.">
   <meta name="theme-color" content="#0c151c">

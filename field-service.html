@@ -3,6 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics (only on the live site, so local previews aren't counted) -->
+  <script>
+    if (location.hostname === 'garretttipping.netlify.app') {
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-KC774EK2PW';
+      document.head.appendChild(ga);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-KC774EK2PW');
+    }
+  </script>
   <title>Field Service App · Case Study · Garrett Tipping</title>
   <meta name="description" content="Redesigning a gas utility's work-order app into a dashboard built for the truck, not the office.">
   <meta name="theme-color" content="#0c151c">
