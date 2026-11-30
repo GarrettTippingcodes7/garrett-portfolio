@@ -877,8 +877,7 @@ html, body, .site-header, .site-menu { transition: background-color .3s ease, bo
 }
 
 /* Card framing: keep the logo and headline of the wide website screenshots in view */
-.work-card .media--studio-six img,
-.work-card .media--shepherd-ai img { object-position: left top; }
+.work-card .media--studio-six img { object-position: left top; }
 /* Studio Six: trim the cream strip (the next page section) off the bottom of the screenshot */
 .work-card .media--studio-six img { height: 112%; }
 
