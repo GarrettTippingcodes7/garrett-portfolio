@@ -190,4 +190,21 @@
       }
     });
   }
+
+  /* Page transitions (card morph): only the card that was clicked gets a view-transition-name,
+     so just its image glides into the case study's hero image (see the end of styles.css). */
+  const CASE_LINK = /^\/(shepherd-ai|field-service|studio-six|building-this-site)(?:\.html)?$/;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const m = (a.getAttribute('href') || '').match(CASE_LINK);
+    if (!m) return;
+    const card = a.closest('.work-card');
+    const image = (card && card.querySelector('.media')) || a.querySelector('.thumb');
+    if (image) image.style.viewTransitionName = 'cs-' + m[1];
+  });
+  // Back/forward cache: clear the name so a stale one can't morph later
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) document.querySelectorAll('[style*="view-transition-name"]:not(.cs-hero-media)').forEach((el) => { el.style.viewTransitionName = ''; });
+  });
 })();

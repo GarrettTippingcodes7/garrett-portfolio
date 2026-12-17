@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="/js/transitions.js"></script>
   <!-- Google Analytics (only on the live site, so local previews aren't counted) -->
   <script>
     if (location.hostname === 'garretttipping.netlify.app') {
@@ -35,6 +34,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;500;600;700&family=Epilogue:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   <script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t})(document.documentElement)</script>
+  <script>try{var r=document.referrer&&new URL(document.referrer),m=r&&r.origin===location.origin&&r.pathname.match(/^\/(shepherd-ai|field-service|studio-six|building-this-site)(?:\.html)?$/);if(m)document.documentElement.dataset.from=m[1]}catch(e){}</script>
   <script src="/js/main.js" defer></script>
 </head>
 <body>

@@ -883,30 +883,21 @@ html, body, .site-header, .site-menu { transition: background-color .3s ease, bo
   .cs-split--media-left > .cs-figure { order: -1; }
 }
 
-/* ---------- Page transitions: soft blue ink (see js/transitions.js) ---------- */
-:root { --ink: #24404f; --ink-rim: #1b3442; }
-:root[data-theme="light"] { --ink: #d3dcdf; --ink-rim: #c1ced2; }
+/* ---------- Page transitions: card morph + fade ----------
+   Moving between pages, the browser cross-fades the page while the header stays put. A case study's
+   card image (home page, "Next case study" cards, Other Work) glides into the big image at the top of
+   that case study, and back again. Each pair shares a view-transition-name set inline in the HTML.
+   Chrome, Edge and Safari; Firefox switches pages normally. Off for reduced motion. */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-.page-ink { display: none; }
-html.inking .page-ink {
-  view-transition-name: page-ink;
-  display: block; position: fixed; inset: 0; z-index: 1000; pointer-events: none;
-  animation: ink-fade .3s ease 1.25s forwards;
-}
-.page-ink svg { display: block; width: 100%; height: 100%; }
-.page-ink .ink-fill { fill: var(--ink); }
-.page-ink .ink-rim { fill: var(--ink-rim); }
-.page-ink circle { transform-box: fill-box; transform-origin: center; animation: ink-grow .5s cubic-bezier(.3, .7, .2, 1) both; }
-.page-ink .holes circle { animation-duration: .6s; animation-timing-function: cubic-bezier(.5, 0, .3, 1); }
-@keyframes ink-grow { from { transform: scale(0); } to { transform: scale(1); } }
-@keyframes ink-fade { to { opacity: 0; } }
-@keyframes ink-swap-out { to { opacity: 0; } }
-@keyframes ink-swap-in { from { opacity: 0; } }
-::view-transition-group(page-ink), ::view-transition-new(page-ink) { animation: none; }
-/* Swap pages underneath while the ink fully covers the screen. If the ink can't run for some
-   reason, the pages just do a quick cross-fade instead of pausing. */
-html.inking::view-transition-old(root), html.inking::view-transition-new(root) { mix-blend-mode: normal; }
-html.inking::view-transition-old(root) { animation: ink-swap-out .01s linear .62s both; }
-html.inking::view-transition-new(root) { animation: ink-swap-in .01s linear .62s both; }
-@media (prefers-reduced-motion: reduce) { .page-ink { display: none !important; } }
+.site-header { view-transition-name: site-header; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root) { animation: vt-fade-out .2s ease both; }
+::view-transition-new(root) { animation: vt-fade-in .3s ease .1s both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+/* Coming back from a case study (e.g. "All work"): its card is the one that receives the image */
+html[data-from="shepherd-ai"] .work-card a.media[href^="/shepherd-ai"] { view-transition-name: cs-shepherd-ai; }
+html[data-from="field-service"] .work-card a.media[href^="/field-service"] { view-transition-name: cs-field-service; }
+html[data-from="studio-six"] .work-card a.media[href^="/studio-six"] { view-transition-name: cs-studio-six; }
+html[data-from="building-this-site"] a.exp-card[href^="/building-this-site"] .thumb { view-transition-name: cs-building-this-site; }
