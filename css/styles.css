@@ -904,8 +904,9 @@ html.inking .page-ink {
 @keyframes ink-swap-out { to { opacity: 0; } }
 @keyframes ink-swap-in { from { opacity: 0; } }
 ::view-transition-group(page-ink), ::view-transition-new(page-ink) { animation: none; }
-::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-/* Swap pages underneath while the ink fully covers the screen */
-::view-transition-old(root) { animation: ink-swap-out .01s linear .62s both; }
-::view-transition-new(root) { animation: ink-swap-in .01s linear .62s both; }
+/* Swap pages underneath while the ink fully covers the screen. If the ink can't run for some
+   reason, the pages just do a quick cross-fade instead of pausing. */
+html.inking::view-transition-old(root), html.inking::view-transition-new(root) { mix-blend-mode: normal; }
+html.inking::view-transition-old(root) { animation: ink-swap-out .01s linear .62s both; }
+html.inking::view-transition-new(root) { animation: ink-swap-in .01s linear .62s both; }
 @media (prefers-reduced-motion: reduce) { .page-ink { display: none !important; } }
